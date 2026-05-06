@@ -18,6 +18,23 @@ namespace G_NET_42_EF_4.Configrations
             builder.Property(b => b.Address).IsRequired().HasMaxLength(200);
 
             builder.HasMany(b => b.Accounts).WithOne(a => a.Branch).HasForeignKey(a => a.BranchCode);
+
+            builder.HasData(
+                new Branch
+                {
+                    Code = 1,
+                    Name = "Cairo Main Branch",
+                    Address = "123 Nile St, Cairo",
+                    PhoneNumber = "02-22334455",
+                },
+                new Branch
+                {
+                    Code = 2,
+                    Name = "Alexandria Branch",
+                    Address = "456 Corniche, Alex",
+                    PhoneNumber = "03-33445566",
+                }
+            );
         }
     }
 }

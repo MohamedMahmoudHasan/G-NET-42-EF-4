@@ -40,7 +40,9 @@ namespace G_NET_42_EF_4.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("OpeningDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.HasKey("AccountNumber");
 
@@ -74,6 +76,22 @@ namespace G_NET_42_EF_4.Migrations
                     b.HasKey("Code");
 
                     b.ToTable("Branches");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = 1,
+                            Address = "123 Nile St, Cairo",
+                            Name = "Cairo Main Branch",
+                            PhoneNumber = "02-22334455"
+                        },
+                        new
+                        {
+                            Code = 2,
+                            Address = "456 Corniche, Alex",
+                            Name = "Alexandria Branch",
+                            PhoneNumber = "03-33445566"
+                        });
                 });
 
             modelBuilder.Entity("G_NET_42_EF_4.Models.Customer", b =>
@@ -104,13 +122,16 @@ namespace G_NET_42_EF_4.Migrations
 
                     b.Property<string>("NationalId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("NationalId")
+                        .IsUnique();
 
                     b.ToTable("Customers");
                 });
@@ -168,6 +189,26 @@ namespace G_NET_42_EF_4.Migrations
                         {
                             t.Property("PhoneNumber")
                                 .HasColumnName("Manager_PhoneNumber");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            BranchCode = 1,
+                            Email = "ahmed.ali@bank.com",
+                            FullName = "Ahmed Ali",
+                            HireDate = new DateTime(2020, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ManagerId = 1,
+                            PhoneNumber = "01012345678"
+                        },
+                        new
+                        {
+                            BranchCode = 2,
+                            Email = "samy.m@bank.com",
+                            FullName = "Samy Mohamed",
+                            HireDate = new DateTime(2021, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ManagerId = 2,
+                            PhoneNumber = "01187654321"
                         });
                 });
 

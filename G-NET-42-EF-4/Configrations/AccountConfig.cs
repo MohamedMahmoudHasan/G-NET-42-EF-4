@@ -19,6 +19,8 @@ namespace G_NET_42_EF_4.Configrations
                    .WithOne(t => t.Account)
                    .HasForeignKey(t => t.AccountNumber);
 
+            builder.Property(t => t.OpeningDate).HasDefaultValueSql("GETDATE()");
+
         }
     }
 }

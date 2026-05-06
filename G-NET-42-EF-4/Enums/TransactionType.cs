@@ -8,7 +8,7 @@ namespace G_NET_42_EF_4.Enums
 {
     public enum TransactionType
     {
-        Deposit,
+        Deposit = 1,
         Withdrawal
     }
 }

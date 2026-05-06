@@ -14,6 +14,8 @@ namespace G_NET_42_EF_4.Configrations
         public void Configure(EntityTypeBuilder<Customer> builder)
         {
             builder.HasKey(b => b.Id);
+            builder.HasIndex(c => c.NationalId).IsUnique();
+
         }
     }
 }
